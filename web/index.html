@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probador virtual AR</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/dialogs.js"></script>
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog-title">Saltar al catálogo</a>
+  <main class="studio">
+    <header>
+      <h1>Probador virtual</h1>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#catalog-title">Catálogo</a>
+        <button type="button" id="open-try">Probador</button>
+        <button type="button" data-dialog="help" aria-keyshortcuts="Alt+Shift+P">Ayuda <kbd>Alt+Mayús+P</kbd></button>
+      </nav>
+    </header>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" tabindex="-1">Catálogo</h2>
+      <div class="filters" role="search" aria-label="Filtrar el catálogo">
+        <label>Buscar accesorio <input id="search" type="search" placeholder="P. ej., gorra"></label>
+        <label>Categoría
+          <select id="category">
+            <option value="">Todas</option><option value="glasses">Gafas</option>
+            <option value="hat">Sombreros y tocados</option><option value="jewelry">Joyería</option>
+          </select>
+        </label>
+        <button id="reset-filters" type="button">Limpiar filtros</button>
+      </div>
+      <p id="catalog-status" role="status">Cargando productos…</p>
+      <p id="catalog-error" class="error" role="alert"></p>
+      <button type="button" id="retry-catalog" hidden>Reintentar carga</button>
+      <div id="catalog"></div>
+    </section>
+    <div class="layout" id="try-on" tabindex="-1" hidden>
+      <section class="stage" aria-label="Vista de cámara">
+        <div class="preview">
+          <video id="camera" playsinline muted hidden></video>
+          <img id="result" alt="Vista en directo con los accesorios seleccionados" hidden>
+          <div id="placeholder" class="placeholder">
+            <h2>Vista de cámara</h2>
+            <p>Activa la cámara y sitúa el rostro en el centro.</p>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button type="button" id="toggle">Activar cámara</button>
+          <label class="mirror"><input type="checkbox" id="mirror" checked> Vista en espejo</label>
+          <span id="status" role="status">Cámara desactivada</span>
+          <p id="camera-error" class="error" role="alert"></p>
+          <a class="back-link" href="#catalog-title">Volver al catálogo</a>
+        </div>
+      </section>
+      <aside class="wardrobe" aria-labelledby="wardrobe-title">
+        <div class="wardrobe-title">
+          <h2 id="wardrobe-title">Accesorios seleccionados</h2>
+          <button type="button" id="clear">Quitar accesorios</button>
+        </div>
+        <div id="choices"></div>
+        <p id="selection-status" role="status"></p>
+        <button id="undo" type="button" hidden>Deshacer</button>
+      </aside>
+      <section class="measurements" aria-labelledby="measure-title">
+        <h2 id="measure-title">Medidas faciales</h2>
+        <p id="measure-empty">Las medidas aparecen al detectar un rostro.</p>
+        <dl id="metrics" hidden></dl>
+      </section>
+    </div>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">Cómo usar el probador</h2>
+      <ol>
+        <li>Busca un accesorio y elige <strong>Probar</strong>.</li>
+        <li>Activa la cámara y permite el acceso en el navegador.</li>
+        <li>Combina estilos y detén la cámara cuando termines.</li>
+      </ol>
+      <p>Con <kbd>Tab</kbd> recorres los controles y con <kbd>Esc</kbd> cierras este cuadro. Puedes abrirlo con <kbd>Alt+Mayús+P</kbd>.</p>
+      <p>El catálogo y la compra simulada funcionan sin cámara.</p>
+      <form method="dialog"><button autofocus>Cerrar ayuda</button></form>
+    </dialog>
+    <template id="product-card">
+      <article class="product-card">
+        <img alt="" width="640" height="420" loading="lazy">
+        <div class="product-card-copy">
+          <h4></h4>
+          <p class="catalog-price"></p>
+          <div class="product-actions">
+            <button type="button" class="action primary">Probar</button>
+            <a class="action">Comprar</a>
+          </div>
+        </div>
+      </article>
+    </template>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototipos · Probador virtual</title>
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <main class="studio">
+    <header><h1>Prototipos de interfaz</h1><a class="back-link" href="/">Abrir aplicación</a></header>
+    <section class="prototype" aria-labelledby="wire-title">
+      <h2 id="wire-title">Wireframe · baja fidelidad</h2>
+      <p>El catálogo permite buscar antes de activar la cámara. La ficha y el probador se abren desde cada tarjeta.</p>
+      <div class="wireflow">
+        <article>
+          <h3>Catálogo</h3>
+          <div>Cabecera · Catálogo · Probador · Ayuda</div>
+          <div>Buscar accesorio · Categoría</div>
+          <div>Foto y nombre</div><div>Probar · Comprar</div>
+        </article>
+        <article>
+          <h3>Probador</h3>
+          <div>Vista de cámara</div><div>Activar cámara · Vista en espejo</div>
+          <div>Selección por categoría · Quitar · Deshacer</div>
+          <div>Estado, error y medidas faciales</div>
+        </article>
+        <article>
+          <h3>Ficha y confirmación</h3>
+          <div>Foto · Descripción · Precio de ejemplo</div>
+          <div>Probar · Simular compra</div>
+          <div>Cancelar · Confirmar simulación</div>
+          <div>Compra simulada completada</div>
+        </article>
+      </div>
+    </section>
+    <section class="prototype" aria-labelledby="mock-title">
+      <h2 id="mock-title">Mockup · alta fidelidad</h2>
+      <p>La misma jerarquía visual y los mismos estilos se aplican en el catálogo y en el probador.</p>
+      <div class="wireflow">
+        <article class="product-card">
+          <img src="/product-images/h6.jpg" alt="Gorra negra REAL" width="640" height="420">
+          <div class="product-card-copy">
+            <h3>Gorra negra REAL 3D</h3><p>29 € · precio de ejemplo</p>
+            <div class="product-actions"><a class="action primary" href="/?test=h6#try-on">Probar</a><a class="action" href="/b/h6">Comprar</a></div>
+          </div>
+        </article>
+        <article class="wardrobe prototype-card">
+          <h3>Estados de cámara</h3>
+          <p><button type="button" disabled>Activando cámara…</button></p>
+          <p class="error">Permiso denegado. Permite el acceso en el navegador y vuelve a activarla.</p>
+          <p><a class="action" href="/?test=h6#try-on">Abrir el probador</a></p>
+        </article>
+        <article class="wardrobe prototype-card">
+          <h3>Compra simulada</h3>
+          <p>Gorra negra REAL 3D · 29 € de ejemplo</p>
+          <div class="product-actions"><a class="action" href="/b/h6">Cancelar</a><a class="action primary" href="/b/h6?demo=1">Confirmar simulación</a></div>
+          <p class="demo-confirmation">Compra simulada completada.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
